@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* HR Workflow Designer - Design System
+   Professional enterprise UI with clean, modern aesthetics
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Base Colors - Light, professional canvas */
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+
+    /* Card surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Primary - Professional teal */
+    --primary: 173 58% 39%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Soft gray */
+    --secondary: 214 32% 91%;
+    --secondary-foreground: 222 47% 11%;
+
+    /* Muted surfaces */
+    --muted: 214 32% 91%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Accent - Subtle teal highlight */
+    --accent: 173 58% 95%;
+    --accent-foreground: 173 58% 25%;
+
+    /* Destructive - Error red */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 173 58% 39%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar - Dark professional sidebar */
+    --sidebar-background: 222 47% 11%;
+    --sidebar-foreground: 214 32% 91%;
+    --sidebar-primary: 173 58% 39%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 47% 18%;
+    --sidebar-accent-foreground: 214 32% 91%;
+    --sidebar-border: 222 47% 18%;
+    --sidebar-ring: 173 58% 39%;
+
+    /* Node colors */
+    --node-start: 142 71% 45%;
+    --node-start-bg: 142 71% 95%;
+    --node-task: 217 91% 60%;
+    --node-task-bg: 217 91% 95%;
+    --node-approval: 280 67% 55%;
+    --node-approval-bg: 280 67% 95%;
+    --node-automated: 32 95% 50%;
+    --node-automated-bg: 32 95% 95%;
+    --node-end: 0 84% 60%;
+    --node-end-bg: 0 84% 95%;
+
+    /* Canvas */
+    --canvas-background: 210 20% 96%;
+    --canvas-grid: 214 32% 85%;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(222 47% 11% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(222 47% 11% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(222 47% 11% / 0.1);
+    --shadow-node: 0 4px 12px -2px hsl(222 47% 11% / 0.12);
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 214 32% 91%;
+
+    --card: 222 47% 14%;
+    --card-foreground: 214 32% 91%;
+
+    --popover: 222 47% 14%;
+    --popover-foreground: 214 32% 91%;
+
+    --primary: 173 58% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 222 47% 18%;
+    --secondary-foreground: 214 32% 91%;
+
+    --muted: 222 47% 18%;
+    --muted-foreground: 215 16% 57%;
+
+    --accent: 222 47% 18%;
+    --accent-foreground: 173 58% 45%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 214 32% 91%;
+
+    --border: 222 47% 18%;
+    --input: 222 47% 18%;
+    --ring: 173 58% 45%;
+
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 214 32% 91%;
+    --sidebar-primary: 173 58% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 47% 14%;
+    --sidebar-accent-foreground: 214 32% 91%;
+    --sidebar-border: 222 47% 14%;
+    --sidebar-ring: 173 58% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* React Flow Styles */
+.react-flow__node {
+  @apply cursor-pointer;
+}
+
+.react-flow__edge-path {
+  stroke-width: 2;
+}
+
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+  background: hsl(var(--primary));
+  border: 2px solid hsl(var(--card));
+}
+
+.react-flow__background {
+  background: hsl(var(--canvas-background));
+}
+
+/* Node animations */
+@keyframes node-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.node-selected {
+  animation: node-pulse 1.5s ease-in-out infinite;
+}
+
+/* Panel transitions */
+.panel-enter {
+  animation: slide-in 0.2s ease-out;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Drag preview */
+.dragging {
+  opacity: 0.7;
+  cursor: grabbing;
+}
