@@ -24,7 +24,7 @@ A visual workflow designer for HR processes built with React and React Flow. Thi
 
 Below is a sample HR onboarding workflow created and simulated using the Workflow Designer.
 
-![HR Workflow Designer Output](./assets/hr-workflow-designer.png)
+![HR Workflow Designer Output](./hr-workflow-designer.png)
 
 
 ### Workflow Sandbox Panel
