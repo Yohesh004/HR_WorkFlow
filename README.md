@@ -19,6 +19,12 @@ A visual workflow designer for HR processes built with React and React Flow. Thi
 - **Delete support** - Remove nodes/edges with backspace or delete button
 - **Zoom & pan** - Full canvas navigation with mini-map
 - **Grid snapping** - Aligned node placement
+- 
+## 📸 Workflow Designer – Output Screenshot
+
+Below is a sample HR onboarding workflow created and simulated using the Workflow Designer.
+
+![HR Workflow Designer Output](./assets/hr-workflow-designer.png)
 
 
 ### Workflow Sandbox Panel
